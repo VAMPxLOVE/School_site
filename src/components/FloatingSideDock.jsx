@@ -1,8 +1,20 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 
 const FloatingSideDock = () => {
     const [showBackToTop, setShowBackToTop] = useState(false);
+    // On phones the buttons fold away behind one small tab so they don't cover page text.
+    const [isDockOpen, setIsDockOpen] = useState(false);
+    const dockRef = useRef(null);
+
+    useEffect(() => {
+        if (!isDockOpen) return;
+        const closeOnOutsideTap = (e) => {
+            if (dockRef.current && !dockRef.current.contains(e.target)) setIsDockOpen(false);
+        };
+        document.addEventListener('pointerdown', closeOnOutsideTap);
+        return () => document.removeEventListener('pointerdown', closeOnOutsideTap);
+    }, [isDockOpen]);
     const [isEnquiryModalOpen, setIsEnquiryModalOpen] = useState(false);
     const [formData, setFormData] = useState({
         studentName: '',
@@ -52,8 +64,8 @@ const FloatingSideDock = () => {
     return (
         <>
             {/* --- GURUKUL FLOATING QUICK-ACTION SIDE DOCK --- */}
-            <aside className="gurukul-floating-dock" aria-label="Quick Action Floating Menu">
-                <ul className="floating-dock-list">
+            <aside ref={dockRef} className={`gurukul-floating-dock ${isDockOpen ? 'dock-open' : ''}`} aria-label="Quick Action Floating Menu">
+                <ul className="floating-dock-list" id="floating-dock-list" onClick={() => setIsDockOpen(false)}>
                     {/* Quick Admission Enquiry */}
                     <li className="dock-item">
                         <button
@@ -136,6 +148,17 @@ const FloatingSideDock = () => {
                         </li>
                     )}
                 </ul>
+                {/* Phone-only tab that opens and closes the buttons above */}
+                <button
+                    type="button"
+                    className="dock-toggle-btn"
+                    onClick={() => setIsDockOpen(open => !open)}
+                    aria-expanded={isDockOpen}
+                    aria-controls="floating-dock-list"
+                    aria-label={isDockOpen ? 'Close quick actions' : 'Open quick actions: enquiry, calendar, call, WhatsApp, login'}
+                >
+                    <span aria-hidden="true">{isDockOpen ? '✕' : '☰'}</span>
+                </button>
             </aside>
 
             {/* --- QUICK ENQUIRY MODAL --- */}
@@ -186,7 +209,7 @@ const FloatingSideDock = () => {
                                         <input
                                             type="text"
                                             required
-                                            placeholder="e.g. Rajesh Sharma"
+                                            placeholder="Enter full name"
                                             value={formData.parentName}
                                             onChange={(e) => setFormData({ ...formData, parentName: e.target.value })}
                                             className="modal-input"

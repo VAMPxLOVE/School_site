@@ -179,20 +179,20 @@ const Home = () => {
     const testimonials = [
         {
             quote: "D.R.P. Convent Public School has provided our daughter with the finest academic guidance and cultural values. The teachers give individualized attention to every single child.",
-            author: "Rajesh Sharma",
             role: "Parent of Class X Student",
+            icon: "👪",
             stars: "★★★★★"
         },
         {
             quote: "The combination of smart classrooms, science practicals, and extracurricular music training makes learning a truly joyful and holistic experience for our children.",
-            author: "Pooja Verma",
             role: "Parent of Class VIII Student",
+            icon: "👪",
             stars: "★★★★★"
         },
         {
             quote: "My 12-year foundation at D.R.P. School prepared me for higher university education and corporate leadership. Proud to be part of the 2400+ alumni family!",
-            author: "Aman Gupta",
             role: "Alumnus (Batch of 2021)",
+            icon: "🎓",
             stars: "★★★★★"
         }
     ];
@@ -678,12 +678,11 @@ const Home = () => {
                             {testimonials[activeTestimonial].quote}
                         </p>
                         <div className="testimonial-author-box">
-                            <div className="testimonial-avatar">
-                                {testimonials[activeTestimonial].author.charAt(0)}
+                            <div className="testimonial-avatar" aria-hidden="true">
+                                {testimonials[activeTestimonial].icon}
                             </div>
                             <div>
-                                <h4 className="testimonial-author-name">{testimonials[activeTestimonial].author}</h4>
-                                <span className="testimonial-author-role">{testimonials[activeTestimonial].role}</span>
+                                <h4 className="testimonial-author-name">{testimonials[activeTestimonial].role}</h4>
                             </div>
                         </div>
 
