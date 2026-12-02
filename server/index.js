@@ -83,8 +83,8 @@ app.get('/api/notices', async (req, res) => {
     }
 });
 
-// POST new notice
-app.post('/api/notices', upload.single('pdf'), async (req, res) => {
+// POST new notice (admin only)
+app.post('/api/notices', requireAdmin, upload.single('pdf'), async (req, res) => {
     try {
         await connectDB();
         if (!req.body || Object.keys(req.body).length === 0) {
@@ -97,6 +97,22 @@ app.post('/api/notices', upload.single('pdf'), async (req, res) => {
         const notice = new Notice({ title, content, date, filePath });
         await notice.save();
         res.json({ "message": "success", "data": notice });
+    } catch (err) {
+        res.status(500).json({ "error": err.message });
+    }
+});
+
+// Delete a notice (admin only)
+app.delete('/api/notices/:id', requireAdmin, async (req, res) => {
+    try {
+        await connectDB();
+        if (!/^[a-f0-9]{24}$/i.test(req.params.id)) return res.status(404).json({ "error": "Notice not found." });
+        const deleted = await Notice.findByIdAndDelete(req.params.id);
+        if (!deleted) return res.status(404).json({ "error": "Notice not found." });
+        if (deleted.filePath && !isVercel) {
+            fs.unlink(path.join(baseUploadDir, deleted.filePath), () => {}); // remove its PDF too, if one is on disk
+        }
+        res.json({ "message": "success" });
     } catch (err) {
         res.status(500).json({ "error": err.message });
     }

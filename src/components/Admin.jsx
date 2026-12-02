@@ -71,9 +71,39 @@ const Admin = () => {
         }
         fetchMessages();
         fetchGallery();
+        fetchNotices();
     }, [navigate]);
 
     const authHeader = () => ({ Authorization: `Bearer ${localStorage.getItem('token')}` });
+
+    // Notices already posted, shown under the form so they can be deleted
+    const [notices, setNotices] = useState([]);
+
+    const fetchNotices = async () => {
+        try {
+            const res = await fetch(`${API_BASE_URL}/api/notices`);
+            const data = await res.json();
+            if (Array.isArray(data.data)) setNotices(data.data);
+        } catch (err) {
+            console.error(err);
+        }
+    };
+
+    const handleNoticeDelete = async (notice) => {
+        if (!window.confirm(`Delete this notice?\n\n“${notice.title}”\n\nIt will be removed from the website immediately.`)) return;
+        try {
+            const res = await fetch(`${API_BASE_URL}/api/notices/${notice._id}`, { method: 'DELETE', headers: authHeader() });
+            const result = await res.json().catch(() => ({}));
+            if (res.status === 401) {
+                alert(result.error || 'Session expired. Please log in again.');
+                return handleLogout();
+            }
+            if (!res.ok) return alert('Could not delete notice: ' + (result.error || res.statusText));
+            setNotices(list => list.filter(n => n._id !== notice._id));
+        } catch (err) {
+            alert('Error deleting notice');
+        }
+    };
 
     const fetchGallery = async () => {
         try {
@@ -175,11 +205,17 @@ const Admin = () => {
         try {
             const res = await fetch(`${API_BASE_URL}/api/notices`, {
                 method: 'POST',
+                headers: authHeader(),
                 body: formData
             });
             const result = await res.json();
 
+            if (res.status === 401) {
+                alert(result.error || 'Session expired. Please log in again.');
+                return handleLogout();
+            }
             if (res.ok) {
+                fetchNotices();
                 alert('Notice Posted Successfully!');
                 setNoticeTitle('');
                 setNoticeDate('');
@@ -297,6 +333,25 @@ const Admin = () => {
                         </div>
                         <button type="submit" className="btn btn-primary">Post Notice</button>
                     </form>
+
+                    <h3 style={{ marginTop: '2.5rem' }}>Posted Notices ({notices.length})</h3>
+                    {notices.length === 0 ? <p>No notices posted yet.</p> : (
+                        <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
+                            {notices.map(notice => (
+                                <div key={notice._id} style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: '0.75rem', background: '#fff', padding: '0.9rem 1rem', borderRadius: '10px', boxShadow: '0 2px 8px rgba(0,0,0,0.08)' }}>
+                                    <div style={{ flex: '1 1 260px', minWidth: 0 }}>
+                                        <div style={{ fontWeight: 600, overflowWrap: 'anywhere' }}>{notice.title}</div>
+                                        <small style={{ color: '#667' }}>
+                                            📅 {(notice.date || '').split('-').reverse().join('/')}{notice.filePath ? ' · 📄 PDF attached' : ''}
+                                        </small>
+                                    </div>
+                                    <button type="button" className="btn" onClick={() => handleNoticeDelete(notice)} style={{ padding: '0.35rem 0.9rem', fontSize: '0.85rem', background: '#dc3545', color: '#fff' }}>
+                                        Delete
+                                    </button>
+                                </div>
+                            ))}
+                        </div>
+                    )}
                 </div>
             )}
 
