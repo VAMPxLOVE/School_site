@@ -791,6 +791,45 @@ h6 {
     line-height: 1.6;
     margin-bottom: 1rem;
     width: 100%;
+    overflow-wrap: anywhere;
+}
+
+.ios-content p {
+    margin: 0 0 0.9rem;
+}
+
+.ios-content .notice-subhead {
+    margin: 1.4rem 0 0.4rem;
+    font-size: 1.05rem;
+    font-weight: 700;
+    line-height: 1.4;
+    color: #003366;
+}
+
+.ios-content ol,
+.ios-content ul {
+    margin: 0 0 0.9rem;
+    padding-left: 1.5rem;
+}
+
+.ios-content ol {
+    list-style: decimal;
+}
+
+.ios-content ul {
+    list-style: disc;
+}
+
+.ios-content li {
+    margin-bottom: 0.35rem;
+}
+
+.ios-content > :first-child {
+    margin-top: 0;
+}
+
+.ios-content > :last-child {
+    margin-bottom: 0;
 }
 
 .btn-glass {
