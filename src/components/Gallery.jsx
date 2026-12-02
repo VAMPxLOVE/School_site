@@ -1,8 +1,36 @@
 import React, { useState, useEffect, useMemo, useCallback } from 'react';
-import { galleryCategories, galleryImages } from '../data/galleryData';
+import { galleryCategories as staticCategories, galleryImages as staticImages } from '../data/galleryData';
 import { Link } from 'react-router-dom';
+import { API_BASE_URL } from '../config';
 
 const Gallery = () => {
+    // Photos uploaded from the admin panel, loaded from the server and shown ahead of the built-in ones.
+    const [uploadedPhotos, setUploadedPhotos] = useState([]);
+
+    useEffect(() => {
+        fetch(`${API_BASE_URL}/api/gallery`)
+            .then(res => (res.ok ? res.json() : null))
+            .then(data => {
+                if (Array.isArray(data?.data)) {
+                    setUploadedPhotos(data.data.map(p => ({ ...p, src: `${API_BASE_URL}${p.src}` })));
+                }
+            })
+            .catch(() => { /* keep showing the built-in photos */ });
+    }, []);
+
+    const galleryImages = useMemo(() => [...uploadedPhotos, ...staticImages], [uploadedPhotos]);
+
+    // New albums created from the admin panel are added after the built-in albums.
+    const galleryCategories = useMemo(() => {
+        const extra = [];
+        uploadedPhotos.forEach(p => {
+            if (!staticCategories.some(c => c.id === p.category) && !extra.some(c => c.id === p.category)) {
+                extra.push({ id: p.category, label: p.categoryLabel || p.category, icon: '📸' });
+            }
+        });
+        return [...staticCategories, ...extra];
+    }, [uploadedPhotos]);
+
     const [activeFilter, setActiveFilter] = useState('all');
     const [viewMode, setViewMode] = useState('albums'); // 'albums' | 'masonry' | 'grid'
     const [searchQuery, setSearchQuery] = useState('');
@@ -16,7 +44,7 @@ const Gallery = () => {
             counts[img.category] = (counts[img.category] || 0) + 1;
         });
         return counts;
-    }, []);
+    }, [galleryImages]);
 
     // Filter images by active category AND search query
     const filteredImages = useMemo(() => {
@@ -27,7 +55,7 @@ const Gallery = () => {
                 img.category.toLowerCase().includes(searchQuery.toLowerCase());
             return matchesCategory && matchesQuery;
         });
-    }, [activeFilter, searchQuery]);
+    }, [activeFilter, searchQuery, galleryImages]);
 
     // Group images into Album Collections
     const albumCollections = useMemo(() => {
@@ -47,7 +75,7 @@ const Gallery = () => {
             }
         });
         return albums;
-    }, []);
+    }, [galleryImages, galleryCategories]);
 
     // Handle Lightbox
     const openLightbox = (index) => {

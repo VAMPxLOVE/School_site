@@ -9,6 +9,16 @@ const multer = require('multer');
 const Notice = require('./models/Notice');
 const Result = require('./models/Result');
 const Message = require('./models/Message');
+const GalleryPhoto = require('./models/GalleryPhoto');
+
+// Token handed out on a successful admin login. Set ADMIN_TOKEN in Vercel to replace the default.
+const ADMIN_TOKEN = process.env.ADMIN_TOKEN || 'fake-jwt-token-123';
+
+const requireAdmin = (req, res, next) => {
+    const header = req.headers.authorization || '';
+    if (header === `Bearer ${ADMIN_TOKEN}`) return next();
+    res.status(401).json({ "error": "Please log in to the admin panel again." });
+};
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -43,6 +53,14 @@ const storage = multer.diskStorage({
 });
 
 const upload = multer({ storage: storage });
+
+// Gallery photos are kept in memory and written to MongoDB. Vercel rejects request bodies
+// over 4.5 MB, and the admin panel shrinks photos well below that before sending them.
+const photoUpload = multer({
+    storage: multer.memoryStorage(),
+    limits: { fileSize: 4 * 1024 * 1024 },
+    fileFilter: (req, file, cb) => cb(null, /^image\/(jpeg|png|webp|gif)$/.test(file.mimetype))
+});
 
 // Connect to MongoDB (Non-blocking for Vercel)
 connectDB();
@@ -79,6 +97,74 @@ app.post('/api/notices', upload.single('pdf'), async (req, res) => {
         const notice = new Notice({ title, content, date, filePath });
         await notice.save();
         res.json({ "message": "success", "data": notice });
+    } catch (err) {
+        res.status(500).json({ "error": err.message });
+    }
+});
+
+// GET uploaded gallery photos (details only; each image is fetched from its src)
+app.get('/api/gallery', async (req, res) => {
+    try {
+        await connectDB();
+        const photos = await GalleryPhoto.find({}, { data: 0 }).sort({ createdAt: -1 }).lean();
+        const data = photos.map(p => ({
+            id: p._id.toString(),
+            title: p.title,
+            category: p.category,
+            categoryLabel: p.categoryLabel,
+            createdAt: p.createdAt,
+            src: `/api/gallery/${p._id}/image`
+        }));
+        res.json({ "message": "success", "data": data });
+    } catch (err) {
+        res.status(500).json({ "error": err.message });
+    }
+});
+
+// Serve one gallery image. Photos never change once uploaded, so browsers may cache them for good.
+app.get('/api/gallery/:id/image', async (req, res) => {
+    try {
+        await connectDB();
+        if (!/^[a-f0-9]{24}$/i.test(req.params.id)) return res.status(404).end();
+        const photo = await GalleryPhoto.findById(req.params.id, { data: 1, contentType: 1 }).lean();
+        if (!photo) return res.status(404).end();
+        res.set('Content-Type', photo.contentType);
+        res.set('Cache-Control', 'public, max-age=31536000, immutable');
+        res.send(Buffer.from(photo.data.buffer || photo.data));
+    } catch (err) {
+        res.status(500).end();
+    }
+});
+
+// Upload a gallery photo (admin only)
+app.post('/api/gallery', requireAdmin, photoUpload.single('photo'), async (req, res) => {
+    try {
+        await connectDB();
+        const title = (req.body.title || '').trim();
+        const category = (req.body.category || '').trim();
+        if (!req.file) return res.status(400).json({ "error": "Please choose a JPG, PNG, WEBP or GIF photo." });
+        if (!title || !category) return res.status(400).json({ "error": "Title and album are required." });
+
+        const photo = await GalleryPhoto.create({
+            title,
+            category,
+            categoryLabel: (req.body.categoryLabel || '').trim() || undefined,
+            contentType: req.file.mimetype,
+            data: req.file.buffer
+        });
+        res.json({ "message": "success", "data": { id: photo._id.toString(), src: `/api/gallery/${photo._id}/image` } });
+    } catch (err) {
+        res.status(500).json({ "error": err.message });
+    }
+});
+
+// Delete a gallery photo (admin only)
+app.delete('/api/gallery/:id', requireAdmin, async (req, res) => {
+    try {
+        await connectDB();
+        const deleted = await GalleryPhoto.findByIdAndDelete(req.params.id);
+        if (!deleted) return res.status(404).json({ "error": "Photo not found." });
+        res.json({ "message": "success" });
     } catch (err) {
         res.status(500).json({ "error": err.message });
     }
@@ -141,7 +227,7 @@ app.post('/api/results', async (req, res) => {
 app.post('/api/login', (req, res) => {
     const { username, password } = req.body;
     if (username === 'admin' && password === 'abcd@1234') {
-        res.json({ "message": "success", "token": "fake-jwt-token-123" });
+        res.json({ "message": "success", "token": ADMIN_TOKEN });
     } else {
         res.status(401).json({ "message": "Invalid credentials" });
     }
