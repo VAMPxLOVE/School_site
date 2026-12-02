@@ -140,7 +140,7 @@ app.post('/api/results', async (req, res) => {
 // Admin Login
 app.post('/api/login', (req, res) => {
     const { username, password } = req.body;
-    if (username === 'admin' && password === '@abcd1234') {
+    if (username === 'admin' && password === 'abcd@1234') {
         res.json({ "message": "success", "token": "fake-jwt-token-123" });
     } else {
         res.status(401).json({ "message": "Invalid credentials" });
