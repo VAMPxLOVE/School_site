@@ -28,6 +28,6 @@
     "react-router-dom": "^7.1.0"
   },
   "engines": {
-    "node": "20.x"
+    "node": "26.x"
   }
 }
