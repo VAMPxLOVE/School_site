@@ -16,7 +16,7 @@ const Admissions = () => {
             <div className="gurukul-page-header">
                 <div className="container">
                     <div className="gurukul-header-content">
-                        <span className="gurukul-kicker">✦ ADMISSIONS SESSION 2026-27 ✦</span>
+                        <span className="gurukul-kicker">✦ ADMISSIONS SESSION 2027-28 ✦</span>
                         <h1 className="gurukul-page-title">Admission Procedure & Online Registration</h1>
                         <div className="gurukul-gold-divider">
                             <span className="divider-line"></span>
@@ -24,7 +24,7 @@ const Admissions = () => {
                             <span className="divider-line"></span>
                         </div>
                         <p className="gurukul-header-desc">
-                            Welcome to the D.R.P. Convent family. Explore our transparent, merit-oriented admissions process from Pre-Nursery to Secondary (Class X).
+                            Welcome to the D.R.P. Convent family. Explore our transparent, merit-oriented admissions process from Nursery to Secondary (Class X).
                         </p>
                     </div>
                 </div>
@@ -117,11 +117,6 @@ const Admissions = () => {
                                 </thead>
                                 <tbody>
                                     <tr>
-                                        <td><strong>Pre-Nursery</strong></td>
-                                        <td>2.5+ to 3 Years</td>
-                                        <td>Foundational Stage</td>
-                                    </tr>
-                                    <tr>
                                         <td><strong>Nursery / L.K.G.</strong></td>
                                         <td>3+ to 4 Years</td>
                                         <td>Foundational Stage</td>
@@ -192,7 +187,7 @@ const Admissions = () => {
 
                             <div className="admissions-form-container" style={{ background: '#ffffff', borderRadius: '18px', padding: '2rem', boxShadow: '0 8px 30px rgba(0, 31, 63, 0.08)', border: '1px solid rgba(218, 165, 32, 0.3)' }}>
                                 <h3 style={{ fontFamily: 'var(--font-family-heading)', color: '#0B2545', marginBottom: '0.4rem', fontSize: '1.4rem' }}>
-                                    Register for Admission (2026-27)
+                                    Register for Admission (2027-28)
                                 </h3>
                                 <p style={{ fontSize: '0.88rem', color: '#64748B', marginBottom: '1.5rem' }}>
                                     Submit your details below to schedule an interaction.
@@ -213,7 +208,7 @@ const Admissions = () => {
                                         <div className="modal-form-group">
                                             <label>Grade Applying For *</label>
                                             <select className="modal-select">
-                                                <option>Pre-Nursery / Nursery</option>
+                                                <option>Nursery</option>
                                                 <option>K.G. / Class I</option>
                                                 <option>Class II - V (Primary)</option>
                                                 <option>Class VI - VIII (Middle)</option>

@@ -14,7 +14,7 @@ const SchoolCalendar = () => {
         { month: "December 2026", badge: "Pre-Boards", events: ["CBSE Class X Pre-Board Examinations", "Winter Carnival & Art Showcase", "Christmas & Winter Break Begins"] },
         { month: "January 2027", badge: "Republic Day", events: ["School Reopens", "Republic Day Flag Hoisting & Patriotic Drill", "Second Pre-Board Exam Series (Class X)"] },
         { month: "February 2027", badge: "Final Exams", events: ["CBSE Class X Board Practicals & Vivas", "Final Annual Examinations (Class IX)", "Blessing & Farewell Ceremony for Outgoing Class X"] },
-        { month: "March 2027", badge: "Annual Result Day", events: ["Final Examinations (Classes Pre-Nursery to VIII)", "Annual Result Declaration & Prize Distribution", "New Session Book & Uniform Distribution"] }
+        { month: "March 2027", badge: "Annual Result Day", events: ["Final Examinations (Classes Nursery to VIII)", "Annual Result Declaration & Prize Distribution", "New Session Book & Uniform Distribution"] }
     ];
 
     return (

@@ -16,7 +16,7 @@ const About = () => {
                             <span className="divider-line"></span>
                         </div>
                         <p className="gurukul-header-desc">
-                            A premier CBSE-affiliated secondary institution in North-East Delhi, cultivating intellect, moral discipline, and compassionate leadership from Pre-Nursery to Class X.
+                            A premier CBSE-affiliated secondary institution in North-East Delhi, cultivating intellect, moral discipline, and compassionate leadership from Nursery to Class X.
                         </p>
                     </div>
                 </div>
@@ -281,7 +281,7 @@ const About = () => {
                             <span className="vm-kicker">OUR DAILY COMMITMENT</span>
                             <h3 className="vm-title">Our Mission</h3>
                             <p className="vm-desc">
-                                To provide an inclusive, safe, and stimulating learning ecosystem that fosters critical inquiry, creative arts, physical wellness, and unyielding moral integrity in every student from Pre-Nursery to Class X.
+                                To provide an inclusive, safe, and stimulating learning ecosystem that fosters critical inquiry, creative arts, physical wellness, and unyielding moral integrity in every student from Nursery to Class X.
                             </p>
                             <Link to="/mission" className="vm-link">
                                 <span>Explore Mission & Values</span>
@@ -300,7 +300,7 @@ const About = () => {
                             <span className="cta-kicker">JOIN OUR SCHOOL FAMILY</span>
                             <h2 className="cta-title">Begin Your Child's Journey of Excellence at D.R.P.</h2>
                             <p className="cta-desc">
-                                Admissions open for Academic Session 2026-27 from Pre-Nursery to Class X. Schedule a campus visit or enquire online today.
+                                Admissions open for Academic Session 2027-28 from Nursery to Class X. Schedule a campus visit or enquire online today.
                             </p>
                         </div>
                         <div className="cta-banner-actions">

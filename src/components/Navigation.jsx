@@ -69,7 +69,7 @@ const Navigation = () => {
                             <i className="fa-solid fa-file-arrow-down"></i> Circulars
                         </Link>
                         <Link to="/admissions" onClick={handleLinkClick} className="top-bar-badge badge-pulse">
-                            <span className="sparkle-icon">✨</span> Admissions 2026-27 Open
+                            <span className="sparkle-icon">✨</span> Admissions 2027-28 Open
                         </Link>
                         <Link to="/login" onClick={handleLinkClick} className="top-bar-btn">
                             <i className="fa-solid fa-user-lock"></i> ERP Login

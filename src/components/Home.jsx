@@ -11,9 +11,9 @@ const Home = () => {
     const slides = [
         {
             image: '/assets/school_building.jpg',
-            badge: '✦ ADMISSIONS OPEN 2026-27 ✦',
+            badge: '✦ ADMISSIONS OPEN 2027-28 ✦',
             title: 'Nurturing Future Leaders with Value-Based Education',
-            subtitle: 'D.R.P. Convent Public School — A Premier C.B.S.E. Affiliated Secondary Institution (Pre-Nursery to Class X) in North-East Delhi',
+            subtitle: 'D.R.P. Convent Public School — A Premier C.B.S.E. Affiliated Secondary Institution (Nursery to Class X) in North-East Delhi',
             primaryBtnText: 'Apply For Admission',
             primaryLink: '/admissions',
             secondaryBtnText: 'Explore Campus Life',
@@ -60,7 +60,7 @@ const Home = () => {
             id: 'foundational',
             icon: '🌱',
             label: 'Foundational Stage',
-            gradeBadge: 'PRE-NURSERY TO KG',
+            gradeBadge: 'NURSERY TO KG',
             title: 'Foundational Wing (Early Childhood)',
             desc: 'A joyful, play-integrated learning sanctuary structured around phonics, sensory exploration, motor skills, and creative storytelling.',
             image: '/assets/gallery/campus/Park.jpeg',
@@ -706,10 +706,10 @@ const Home = () => {
                 <div className="container">
                     <div className="gurukul-cta-banner">
                         <div className="cta-banner-content">
-                            <span className="cta-kicker">ADMISSIONS OPEN FOR SESSION 2026-27</span>
+                            <span className="cta-kicker">ADMISSIONS OPEN FOR SESSION 2027-28</span>
                             <h2 className="cta-title">Begin Your Child's Journey to Leadership & Character</h2>
                             <p className="cta-desc">
-                                Limited seats available from Pre-Nursery to Class X (10th Standard). Schedule a campus visit or register online today.
+                                Limited seats available from Nursery to Class X (10th Standard). Schedule a campus visit or register online today.
                             </p>
                         </div>
                         <div className="cta-banner-actions">

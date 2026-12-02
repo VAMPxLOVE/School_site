@@ -10,7 +10,7 @@ const Chatbot = () => {
             sender: 'bot',
             time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
             actions: [
-                { label: "📝 Admissions 2026-27", action: "admissions" },
+                { label: "📝 Admissions 2027-28", action: "admissions" },
                 { label: "🏫 Classes Offered", action: "classes" },
                 { label: "💳 Fee Structure", action: "fees" },
                 { label: "📞 Call Helpline", action: "call" }
@@ -34,7 +34,7 @@ const Chatbot = () => {
     const qaDatabase = [
         {
             keywords: ['standard', 'class', 'grade', 'level', 'upto', '10th', 'x', 'senior', '12th', 'stream', 'classes', 'nursery', 'kg', 'pre-primary'],
-            answer: "🏫 **Academic Standard & Class Offerings:**\n\nD.R.P. Convent Public School is recognized and affiliated to **C.B.S.E., New Delhi up to Class X (Secondary Level)**.\n\nWe offer complete schooling across 4 progressive stages:\n• **Foundational:** Pre-Nursery, Nursery, K.G.\n• **Preparatory:** Classes I to V\n• **Middle Stage:** Classes VI to VIII\n• **Secondary Stage:** Classes IX and X (CBSE Board Exam Preparation)",
+            answer: "🏫 **Academic Standard & Class Offerings:**\n\nD.R.P. Convent Public School is recognized and affiliated to **C.B.S.E., New Delhi up to Class X (Secondary Level)**.\n\nWe offer complete schooling across 4 progressive stages:\n• **Foundational:** Nursery, K.G.\n• **Preparatory:** Classes I to V\n• **Middle Stage:** Classes VI to VIII\n• **Secondary Stage:** Classes IX and X (CBSE Board Exam Preparation)",
             actions: [
                 { label: "Explore Curriculum Stages", link: "/academics" },
                 { label: "Apply for Admission", link: "/admissions" }
@@ -42,7 +42,7 @@ const Chatbot = () => {
         },
         {
             keywords: ['admission', 'apply', 'register', 'seat', 'enroll', 'form', 'entrance', 'admit', 'session', '2026', '2027'],
-            answer: "📝 **Admissions for Session 2026-27 are currently OPEN!**\n\n• **Eligibility:** Pre-Nursery through Class X\n• **Online Registration:** Instant submission via our Admissions portal.\n• **Offline Prospectus:** Available at school reception (Mon–Sat, 8:00 AM – 2:30 PM).\n• **Direct Helpline:** +91 9312558500 / +91 8287710710",
+            answer: "📝 **Admissions for Session 2027-28 are currently OPEN!**\n\n• **Eligibility:** Nursery through Class X\n• **Online Registration:** Instant submission via our Admissions portal.\n• **Offline Prospectus:** Available at school reception (Mon–Sat, 8:00 AM – 2:30 PM).\n• **Direct Helpline:** +91 9312558500 / +91 8287710710",
             actions: [
                 { label: "Apply Online Now", link: "/admissions" },
                 { label: "📞 Call Helpline", tel: "+919312558500" }
@@ -144,7 +144,7 @@ const Chatbot = () => {
     ];
 
     const quickChips = [
-        "📝 Admissions 2026-27",
+        "📝 Admissions 2027-28",
         "🏫 Classes (Upto X)",
         "💳 Fee Structure",
         "⏰ School Timings",
@@ -162,9 +162,9 @@ const Chatbot = () => {
 
         if (lower.includes('hello') || lower.includes('hi') || lower.includes('hey') || lower.includes('namaste')) {
             matchedItem = {
-                answer: "Hello and Namaste! 😊 How can I help you today? You can ask me about **Classes offered (Pre-Nursery to Class X)**, **Admissions 2026-27**, **Fees**, **School Timings**, or **Location**!",
+                answer: "Hello and Namaste! 😊 How can I help you today? You can ask me about **Classes offered (Nursery to Class X)**, **Admissions 2027-28**, **Fees**, **School Timings**, or **Location**!",
                 actions: [
-                    { label: "📝 Admissions 2026-27", action: "admissions" },
+                    { label: "📝 Admissions 2027-28", action: "admissions" },
                     { label: "💳 Fee Structure", action: "fees" }
                 ]
             };
@@ -243,7 +243,7 @@ const Chatbot = () => {
                 sender: 'bot',
                 time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
                 actions: [
-                    { label: "📝 Admissions 2026-27", action: "admissions" },
+                    { label: "📝 Admissions 2027-28", action: "admissions" },
                     { label: "🏫 Classes Offered", action: "classes" },
                     { label: "📞 Call Helpline", action: "call" }
                 ]

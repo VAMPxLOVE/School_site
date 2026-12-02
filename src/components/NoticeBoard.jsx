@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import { API_BASE_URL } from '../config';
 
 const defaultNotices = [
-    { title: "Admissions Open for Session 2026-27 (Pre-Nursery to Class X) — Apply Online or Visit Campus Office", date: "2026-08-25", link: "/admissions" },
+    { title: "Admissions Open for Session 2027-28 (Nursery to Class X) — Apply Online or Visit Campus Office", date: "2026-12-01", link: "/admissions" },
     { title: "CBSE Annual Academic Calendar 2026-27 & Examination Schedule is now published", date: "2026-08-20", link: "/calendar" },
     { title: "Inter-House Badminton, Chess & Cultural Gala Schedule Announced", date: "2026-08-18", link: "/gallery" },
     { title: "Parent-Teacher Interaction & Progress Review Meeting Notification", date: "2026-08-15", link: "/contact" }

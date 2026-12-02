@@ -144,7 +144,7 @@ const FloatingSideDock = () => {
                     <div className="gurukul-modal-dialog" onClick={(e) => e.stopPropagation()}>
                         <div className="modal-header-gurukul">
                             <div>
-                                <span className="modal-kicker">ADMISSIONS 2026-27</span>
+                                <span className="modal-kicker">ADMISSIONS 2027-28</span>
                                 <h3 className="modal-title">Quick Admission Enquiry</h3>
                             </div>
                             <button
@@ -213,7 +213,6 @@ const FloatingSideDock = () => {
                                         onChange={(e) => setFormData({ ...formData, grade: e.target.value })}
                                         className="modal-select"
                                     >
-                                        <option value="Pre-Nursery">Pre-Nursery (Foundation)</option>
                                         <option value="Nursery">Nursery / L.K.G.</option>
                                         <option value="K.G.">K.G. / U.K.G.</option>
                                         <option value="Class I">Class I</option>
